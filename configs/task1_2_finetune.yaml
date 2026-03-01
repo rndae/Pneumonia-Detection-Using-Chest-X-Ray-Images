@@ -1,0 +1,43 @@
+data_root: data/chest_xray
+output_dir: outputs
+checkpoint_dir: checkpoints
+log_dir: runs
+
+num_classes: 2
+image_size: 224
+batch_size: 32
+num_workers: 4
+
+# Pretrained backbone
+pretrained: true
+freeze_backbone_epochs: 5
+
+# Training duration & rate
+epochs: 40
+learning_rate: 0.0003
+weight_decay: 0.0001
+momentum: 0.9
+
+# Optimizer: AdamW works better for fine-tuning than SGD (ref [2])
+optimizer_type: adamw
+
+# LR schedule: cosine with warmup (ref [2])
+lr_schedule: cosine
+warmup_epochs: 3
+
+# Differential LR: backbone at 0.1x, head at full LR (ref [2])
+backbone_lr_scale: 0.1
+
+# Regularisation
+label_smoothing: 0.1
+dropout: 0.3
+
+# Augmentation: standard only (vertical flip & random erasing wrong for X-rays)
+strong_aug: false
+
+# Disabled: class weights and mixup made results worse
+use_class_weights: false
+mixup_alpha: 0.0
+
+seed: 42
+device: cuda
